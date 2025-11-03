@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ROWD — Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- animated stars layer -->
+  <canvas id="bgStars" class="bg-canvas"></canvas>
+
+  <div class="wrap">
+    <header class="brand">
+      <div class="logo">ROWD</div>
+      <div class="title">ROWD — Employee Portal</div>
+    </header>
+
+    <!-- Generic entry screen (admin or employee link) -->
+    <main id="entryScreen" class="card">
+      <h2>Enter Portal</h2>
+      <p class="muted">If you're an admin enter admin code. If you have a personal link (sent by admin) open it — your page will show your name and ask for your password.</p>
+
+      <div id="linkEmployeeBox" class="center hidden">
+        <div id="employeePreview" class="employee-preview"></div>
+        <div class="row">
+          <button id="employeeOpenBtn" class="btn">Open (Enter password)</button>
+          <button id="goBackBtn" class="btn ghost">Back</button>
+        </div>
+      </div>
+
+      <div id="entryForm">
+        <input id="entryName" placeholder="Your name (employees) / Admin name" />
+        <input id="entryCode" placeholder="Enter code (admin or your code)" />
+        <div class="row" style="margin-top:12px;">
+          <button id="entryBtn" class="btn">Enter</button>
+          <button id="openAdminBtn" class="btn secondary">Admin Login</button>
+        </div>
+        <p id="entryMsg" class="muted small"></p>
+      </div>
+    </main>
+
+    <!-- Admin area -->
+    <main id="adminPanel" class="card hidden">
+      <div class="admin-top">
+        <h2>Admin Dashboard</h2>
+        <div class="admin-actions">
+          <button id="logoutAdmin" class="btn ghost">Logout</button>
+        </div>
+      </div>
+
+      <nav class="tabs" id="adminTabs"></nav>
+
+      <section id="adminContent" class="panel-content"></section>
+    </main>
+
+    <!-- Employee area -->
+    <main id="employeePanel" class="card hidden">
+      <div class="admin-top">
+        <h2 id="empHeading">Employee</h2>
+        <div class="admin-actions">
+          <button id="empLogout" class="btn ghost">Logout</button>
+        </div>
+      </div>
+
+      <section id="empContent" class="panel-content">
+        <div class="emp-box">
+          <h3 id="empNameTitle"></h3>
+          <div id="empSchedule" class="section-block"></div>
+          <div id="empEvents" class="section-block"></div>
+        </div>
+
+        <div class="section-block">
+          <h4>Submit report / note</h4>
+          <textarea id="empReportText" placeholder="Describe problem or note..."></textarea>
+          <div class="row" style="margin-top:8px;">
+            <button id="empSubmitReport" class="btn">Send report</button>
+            <div id="empReportStatus" class="muted small"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-hidden="true">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
